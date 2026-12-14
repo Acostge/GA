@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NEXUS Finanzas</title>
+<title>GA</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b1f3a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="GA">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.jpg">
 <style>
 :root{--navy:#0b1f3a;--navy2:#13335c;--teal:#14b8a6;--gold:#e8b04a;--blue:#5b7cf0;--bg:#f3f6fa;--card:#fff;--ink:#0f1b2d;--mut:#6b7a90;--line:#e3e9f1;--red:#e5484d;--green:#1a9d6b;--nav-h:68px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -25,6 +25,7 @@ button{cursor:pointer;border:0;background:none}
 #shell{display:flex;min-height:100%}
 aside{display:none;width:240px;flex:none;background:var(--navy);color:#cdd8e8;padding:22px 14px;position:sticky;top:0;height:100vh;flex-direction:column;gap:4px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:15px;line-height:1.1;margin:0 6px 20px}
+.logo i.gl{background:#fff;padding:4px}.logo i.gl img{width:100%;height:100%;object-fit:contain}
 .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0d7ea8);display:grid;place-items:center;font-style:normal;font-size:18px;color:#fff}
 .logo small{display:block;font-weight:500;font-size:10px;color:#8ea3c0;letter-spacing:.12em}
 aside .sec{font-size:10px;letter-spacing:.14em;color:#6f87a8;margin:16px 12px 4px}
@@ -111,7 +112,7 @@ table.tb{display:none;width:100%;border-collapse:collapse;font-size:13px}
 #lock:empty{display:none}
 .lock{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0b1f3a,#1d4a7a);display:grid;place-items:center;padding:20px;overflow:auto}
 .lbox{background:#fff;border-radius:22px;padding:30px 26px;max-width:360px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.4)}
-.lkicon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--teal),#0d7ea8);color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
+.lkimg{width:96px;height:96px;object-fit:contain;display:block;margin:0 auto 10px}
 .lbox h1{font-size:22px}.lbox p{color:var(--mut);font-size:14px;margin:6px 0 18px}
 .lbox input[type=password]{width:100%;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px;text-align:center}
 .rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mut);margin:12px 0}
@@ -164,7 +165,7 @@ body.showinv #invoice{display:block;background:#eef1f6;min-height:100%}
 <script>
 "use strict";
 /* =====================================================================
-   NEXUS Finanzas — 3 módulos: Consultoría · Importaciones · Ventas
+   GA — 3 módulos: Consultoría · Importaciones · Ventas
    Datos: Google Sheets (vía Apps Script). Sin URL configurada => modo demo.
    ===================================================================== */
 /* >>> Pega aquí la URL de tu Apps Script (termina en /exec) para que no haya que escribirla en cada dispositivo.
@@ -408,7 +409,7 @@ function route(){const v=(location.hash||'#resumen').slice(1);S.view=(['resumen'
 window.addEventListener('hashchange',route);
 
 function drawChrome(){
- $('#side').innerHTML=`<div class="logo"><i>N</i><div>NEXUS<small>FINANZAS</small></div></div>
+ $('#side').innerHTML=`<div class="logo"><i class="gl"><img src="icon-192.png" alt=""></i><div>GA</div></div>
   <a class="${S.view==='resumen'?'on':''}" onclick="nav('resumen')">▦ &nbsp;Resumen</a>
   <div class="sec">NEGOCIOS</div>
   ${MODS.map(m=>`<a class="m-${m.k} ${S.view===m.k?'on':''}" onclick="nav('${m.k}')"><span class="dot"></span>${m.label}</a>`).join('')}
@@ -683,7 +684,7 @@ let tt;function toast(m,err){const w=$('#toastw');w.innerHTML=`<div class="toast
 
 /* ---------- render ---------- */
 function showLock(){
- $('#lock').innerHTML=`<div class="lock"><div class="lbox"><div class="lkicon">N</div><h1>NEXUS Finanzas</h1><p>Ingresa tu clave para continuar</p>
+ $('#lock').innerHTML=`<div class="lock"><div class="lbox"><img class="lkimg" src="icon-192.png" alt="GA"><h1>GA</h1><p>Ingresa tu clave para continuar</p>
  <form onsubmit="doLogin(event)"><input id="lk" type="password" placeholder="Clave" autocomplete="current-password" autocapitalize="off" autocorrect="off">
  <label class="rem"><input type="checkbox" id="lkr" checked> Recordar en este dispositivo</label>
  <div class="lkerr" id="lkerr"></div><button class="btn" id="lkb" type="submit">Entrar</button></form></div></div>`;
