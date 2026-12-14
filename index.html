@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEXUS Finanzas</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13335c;--teal:#14b8a6;--gold:#e8b04a;--blue:#5b7cf0;--bg:#f3f6fa;--card:#fff;--ink:#0f1b2d;--mut:#6b7a90;--line:#e3e9f1;--red:#e5484d;--green:#1a9d6b;--nav-h:68px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.m-consultoria{--m:#14b8a6}.m-importaciones{--m:#e8b04a}.m-ventas{--m:#5b7cf0}
+.mut{color:var(--mut)}.pos{color:var(--green)}.neg{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+/* layout */
+#shell{display:flex;min-height:100%}
+aside{display:none;width:240px;flex:none;background:var(--navy);color:#cdd8e8;padding:22px 14px;position:sticky;top:0;height:100vh;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:15px;line-height:1.1;margin:0 6px 20px}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal),#0d7ea8);display:grid;place-items:center;font-style:normal;font-size:18px;color:#fff}
+.logo small{display:block;font-weight:500;font-size:10px;color:#8ea3c0;letter-spacing:.12em}
+aside .sec{font-size:10px;letter-spacing:.14em;color:#6f87a8;margin:16px 12px 4px}
+aside a{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:#cdd8e8;text-decoration:none;cursor:pointer}
+aside a.on{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 3px 0 0 #fff}
+aside a .dot{width:11px;height:11px;border-radius:50%;background:var(--m)}
+aside .foot{margin-top:auto;font-size:11px;color:#6f87a8;padding:10px 12px}
+main{flex:1;min-width:0;padding:16px 16px calc(var(--nav-h) + 90px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top h1{font-size:22px}
+.top .sub{font-size:12px;color:var(--mut);margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+.sel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600}
+.icon-btn{width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+.icon-btn.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.btn{background:var(--navy);color:#fff;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.m{background:var(--m)}
+.btn.red{background:#fff;color:var(--red);border:1px solid #f3c5c7}
+.btn.sm{padding:7px 12px;font-size:12px}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px}
+.badge.demo{background:#fdeccf;color:#9a5b08}.badge.on{background:#e1f6ec;color:#12794f}.badge.off{background:#fde4e4;color:#b42318}
+.banner{background:#fdeccf;color:#7a4a05;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.banner.err{background:#fde4e4;color:#b42318}
+/* nav bottom */
+nav.bot{position:fixed;left:0;right:0;bottom:0;height:var(--nav-h);background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+nav.bot a{flex:1;text-align:center;font-size:10px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;cursor:pointer;font-weight:600}
+nav.bot a b{font-size:19px;font-weight:400}
+nav.bot a.on{color:var(--navy);font-weight:800}
+nav.bot a.on b{filter:none}
+.fab{position:fixed;right:18px;bottom:calc(var(--nav-h) + 16px);width:54px;height:54px;border-radius:50%;background:var(--m,var(--navy));color:#fff;font-size:30px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.3);z-index:19}
+/* kpis */
+.grid{display:grid;gap:12px;margin-bottom:14px}
+.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}
+.kpi .l{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:600}
+.kpi .v{font-size:24px;font-weight:800;margin:5px 0 2px;word-break:break-word}
+.kpi .s{font-size:12px;color:var(--mut)}
+.kpi.dark{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}.kpi.dark .l,.kpi.dark .s{color:#9fb4d1}
+.kpi.mod-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--m) 65%,black),var(--m));color:#fff;border:0}.kpi.mod-hero .l,.kpi.mod-hero .s{color:rgba(255,255,255,.8)}
+.mod{border-top:4px solid var(--m);cursor:pointer}
+.mod .nm{font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.mod .big{font-size:24px;font-weight:800;margin:6px 0 2px}
+.mod .r{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:3px}.mod .r b{color:var(--ink)}
+.bar{height:7px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:9px}.bar b{display:block;height:100%;background:var(--m)}
+h3{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+h3 a{font-size:12px;font-weight:600;color:var(--teal);cursor:pointer}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-bottom:4px;flex-wrap:wrap}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.two{display:grid;gap:12px;align-items:start}
+/* chips / pills */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--m) 16%,white);color:color-mix(in srgb,var(--m) 50%,black)}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--m)}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;background:#e6f7f4;color:#0b8073;margin-right:4px}.pill.eur{background:#fff3dc;color:#9a6a0c}
+.st{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700}.st.ok{background:#e1f6ec;color:#12794f}.st.pe{background:#fdeccf;color:#9a5b08}
+/* lists */
+.toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:140px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.it:last-child{border:0}
+.it .t{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.it small{display:block;color:var(--mut);font-size:12px;margin-top:2px;font-weight:400}
+.it .a{text-align:right;white-space:nowrap;font-weight:700}
+table.tb{display:none;width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:8px 8px;border-bottom:1px solid var(--line)}
+.tb td{padding:11px 8px;border-bottom:1px solid var(--line)}
+.tb tr.rw{cursor:pointer}.tb tr.rw:hover{background:#f7f9fc}
+.tb .r{text-align:right;white-space:nowrap;font-weight:700}
+.empty{text-align:center;padding:30px 14px;color:var(--mut);font-size:14px}
+.empty b{color:var(--ink)}
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(8,18,35,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.sheet h2 button{font-size:22px;color:var(--mut)}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;background:#f7f9fc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.fld textarea{min-height:70px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.acts .btn{flex:1;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 22px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:60;max-width:90%}
+.toast.err{background:#b42318}
+.loading{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--blue));z-index:70;animation:ld 1s ease-in-out infinite}@keyframes ld{0%{transform:scaleX(.1);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}51%{transform-origin:right}100%{transform:scaleX(.1);transform-origin:right}}
+/* acceso */
+#lock:empty{display:none}
+.lock{position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#0b1f3a,#1d4a7a);display:grid;place-items:center;padding:20px;overflow:auto}
+.lbox{background:#fff;border-radius:22px;padding:30px 26px;max-width:360px;width:100%;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.lkicon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--teal),#0d7ea8);color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;margin:0 auto 14px}
+.lbox h1{font-size:22px}.lbox p{color:var(--mut);font-size:14px;margin:6px 0 18px}
+.lbox input[type=password]{width:100%;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:17px;text-align:center}
+.rem{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--mut);margin:12px 0}
+.lkerr{color:var(--red);font-size:13px;min-height:18px;margin-bottom:8px;font-weight:600}
+.lbox .btn{width:100%;justify-content:center;padding:13px;font-size:15px}
+/* ajustes */
+.form2{display:grid;gap:0}
+.help{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.4}
+/* IRS table */
+.irs table{border-collapse:collapse}
+.irs td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:13px}.irs tr:last-child td{border:0}.irs .r{text-align:right;font-weight:700}
+.irs .h td{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700;padding-top:12px}
+.irs .tot td{font-weight:800;border-top:2px solid var(--line)}
+/* invoice */
+#invoice{display:none}
+.inv{background:#fff;color:#111;max-width:780px;margin:0 auto;padding:40px;font-size:14px}
+.inv h1{font-size:26px;letter-spacing:.04em}
+.inv table{width:100%;border-collapse:collapse;margin:24px 0}.inv th{background:#0b1f3a;color:#fff;text-align:left;padding:8px;font-size:12px}.inv td{padding:10px 8px;border-bottom:1px solid #ddd}
+.inv .tot{text-align:right;font-size:18px;font-weight:800}
+@media print{body>*:not(#invoice){display:none!important}#invoice{display:block!important}.noprint{display:none!important}.inv{padding:0}}
+.invbar{max-width:780px;margin:0 auto;padding:12px;display:flex;gap:8px;justify-content:flex-end}
+body.showinv #shell,body.showinv nav.bot,body.showinv .fab{display:none}
+body.showinv #invoice{display:block;background:#eef1f6;min-height:100%}
+
+@media(min-width:760px){
+ .g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+ .two{grid-template-columns:1.5fr 1fr}
+ .ov{align-items:center}.sheet{border-radius:20px}
+}
+@media(min-width:960px){
+ aside{display:flex}nav.bot{display:none}
+ main{padding:24px 30px 60px}
+ .fab{display:none}
+ .top h1{font-size:24px}
+ table.tb{display:table}.cards{display:none}
+ .toast{bottom:24px}
+}
+</style>
+</head>
+<body>
+<div id="shell"><aside id="side"></aside><main id="main"></main></div>
+<nav class="bot" id="bot"></nav>
+<div id="fabw"></div>
+<div id="modal"></div>
+<div id="invoice"></div>
+<div id="lock"></div>
+<div id="toastw"></div>
+<div id="ld"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   NEXUS Finanzas — 3 módulos: Consultoría · Importaciones · Ventas
+   Datos: Google Sheets (vía Apps Script). Sin URL configurada => modo demo.
+   ===================================================================== */
+/* >>> Pega aquí la URL de tu Apps Script (termina en /exec) para que no haya que escribirla en cada dispositivo.
+       Si la dejas vacía, se configura desde Ajustes. La CLAVE nunca se escribe en este archivo. <<< */
+const APP_URL='';
+const MODS=[
+ {k:'consultoria',tab:'Consultoría',label:'Consultoría',color:'#14b8a6',icon:'💼',prefix:'CON'},
+ {k:'importaciones',tab:'Importaciones',label:'Importaciones',color:'#e8b04a',icon:'🚢',prefix:'IMP'},
+ {k:'ventas',tab:'Ventas',label:'Ventas',color:'#5b7cf0',icon:'🩺',prefix:'VEN'}
+];
+const IRS=[['Investment Gain','Ingreso'],['Gross Receipts','Ingreso'],['Returns and Allowances','Ingreso'],['Investment Loss','Gasto'],['Advertising','Gasto'],['Bank Charges','Gasto'],['Commissions and Fees','Gasto'],['Deductible Meals','Gasto'],['Legal / Professional Services','Gasto'],['Office Expenses','Gasto'],['Other Expenses','Gasto'],['Rent or Lease','Gasto'],['Software & Subscriptions','Gasto'],['Travel','Gasto']];
+const MONTHS=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+/* Nombres de columnas aceptados (sin tildes, mayúsculas ni símbolos). El primero que exista en tu hoja se usa. */
+const AL={
+ id:['id','idref','ref','referencia'],
+ fecha:['fecha','date'],
+ tipo:['tipo','ingresogasto'],
+ cat:['categoriairs','categoria','irs'],
+ desc:['descripcion','concepto','detalle','servicio','operacion'],
+ cli:['clienteproveedor','cliente','proveedor','nombre'],
+ prod:['producto','articulo','item'],
+ qty:['cantidad','cant','qty'],
+ mon:['moneda','divisa','tm'],
+ amt:{consultoria:['montousd','monto','montoorig','total'],importaciones:['total','monto','montousd','precio'],ventas:['total','monto','montousd','precio']},
+ cost:['costo','costos','compra','gasto'],
+ est:['estado','status','cobro','pago','pagado'],
+ notes:['notas','nota','observaciones']
+};
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const norm=s=>low(s).replace(/[^a-z0-9]/g,'');
+function num(v){
+ if(typeof v==='number')return isFinite(v)?v:0;
+ let s=String(v==null?'':v).replace(/[^0-9.,\-]/g,'');if(!s||s==='-')return 0;
+ const c=s.lastIndexOf(','),d=s.lastIndexOf('.');
+ if(c>-1&&d>-1){s=c>d?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}
+ else if(c>-1){s=/,\d{1,2}$/.test(s)?s.replace(',','.'):s.replace(/,/g,'')}
+ const n=parseFloat(s);return isFinite(n)?n:0;
+}
+function parseDate(v){
+ if(!v)return null;
+ if(v instanceof Date)return isNaN(v)?null:v;
+ const s=String(v).trim();let m;
+ if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return new Date(+m[1],+m[2]-1,+m[3]);
+ if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}
+ const d=new Date(s);return isNaN(d)?null:d;
+}
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const money=(n,cur)=>(n<0?'−':'')+(cur||'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const fdate=d=>d?d.getDate()+' '+MONTHS[d.getMonth()].toLowerCase()+' '+String(d.getFullYear()).slice(2):'—';
+const isEUR=v=>/€|eur/i.test(String(v||''));
+
+/* ---------- configuración ---------- */
+const DEF={url:'',csv_consultoria:'',csv_importaciones:'',csv_ventas:'',irs:15,eur:1.08,emp:'Nexus Admin & Logistics LLC',addr:'',ein:'',mail:'',pay:''};
+function loadCfg(){try{return Object.assign({},DEF,JSON.parse(localStorage.getItem('nexus.cfg')||'{}'))}catch(e){return Object.assign({},DEF)}}
+function saveCfg(){try{localStorage.setItem('nexus.cfg',JSON.stringify(S.cfg))}catch(e){}}
+
+const S={cfg:loadCfg(),data:{},view:'resumen',year:new Date().getFullYear(),q:'',flt:'',loading:false,online:true,err:'',lastSync:null};
+const hasCsv=()=>MODS.some(m=>(S.cfg['csv_'+m.k]||'').trim());
+const scriptUrl=()=>((S.cfg.url||APP_URL)||'').trim();
+const mode=()=>scriptUrl()?'script':hasCsv()?'csv':'demo';
+const isDemo=()=>mode()==='demo',isRO=()=>mode()==='csv';
+/* clave de acceso: se guarda solo si marcas "Recordar en este dispositivo" */
+const getTok=()=>{try{return sessionStorage.getItem('nexus.tok')||localStorage.getItem('nexus.tok')||''}catch(e){return ''}};
+function setTok(v,rem){try{sessionStorage.removeItem('nexus.tok');localStorage.removeItem('nexus.tok');(rem?localStorage:sessionStorage).setItem('nexus.tok',v)}catch(e){}}
+function clearTok(){try{sessionStorage.removeItem('nexus.tok');localStorage.removeItem('nexus.tok')}catch(e){}}
+const needLock=()=>mode()==='script'&&!getTok();
+
+/* ---------- datos demo (ficticios, solo en este navegador) ---------- */
+function demoBuild(){
+ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ const Y=new Date().getFullYear(),T={};
+ const id=(p,i)=>p+'-'+String(i).padStart(4,'0');
+ const H1=['ID','Fecha','Tipo','Categoría IRS','Descripción','Cliente / Proveedor','Moneda','Monto_Orig','Tasa','Monto_USD','Método_Pago','Link_Recibo'];
+ const r1=[];let n=1;
+ for(let m=0;m<12;m++){
+  const inc=Math.round((350+rnd()*900)/10)*10;
+  r1.push({ID:id('CON',n++),Fecha:`${Y}-${String(m+1).padStart(2,'0')}-${String(5+Math.floor(rnd()*18)).padStart(2,'0')}`,Tipo:'Ingreso','Categoría IRS':'Gross Receipts','Descripción':'Consultoría logística y financiera','Cliente / Proveedor':['Cliente Demo A','Cliente Demo B'][m%2],Moneda:'USD',Monto_Orig:inc,Tasa:1,Monto_USD:inc,'Método_Pago':'Wire',Link_Recibo:''});
+  [['Legal / Professional Services','Contador',150+Math.round(rnd()*150)],['Software & Subscriptions','Suscripciones',40+Math.round(rnd()*80)],['Bank Charges','Comisión bancaria',25]].forEach(g=>{if(rnd()>.25)r1.push({ID:id('CON',n++),Fecha:`${Y}-${String(m+1).padStart(2,'0')}-${String(2+Math.floor(rnd()*24)).padStart(2,'0')}`,Tipo:'Gasto','Categoría IRS':g[0],'Descripción':g[1],'Cliente / Proveedor':'Proveedor Demo',Moneda:'USD',Monto_Orig:g[2],Tasa:1,Monto_USD:g[2],'Método_Pago':'Tarjeta',Link_Recibo:''})});
+ }
+ const H2=['ID','Fecha','Cliente','Descripción','Moneda','Total','Costo','Estado','Notas'];const r2=[];n=1;
+ for(let m=0;m<12;m++)for(let k=0;k<1+Math.floor(rnd()*3);k++){
+  const eur=rnd()>.55,tot=Math.round(40+rnd()*520);
+  r2.push({ID:id('IMP',n++),Fecha:`${Y}-${String(m+1).padStart(2,'0')}-${String(3+Math.floor(rnd()*24)).padStart(2,'0')}`,Cliente:['Cliente Demo 1','Cliente Demo 2','Cliente Demo 3'][Math.floor(rnd()*3)],'Descripción':'Gestión de importación (flete y trámites)',Moneda:eur?'EUR':'USD',Total:tot,Costo:Math.round(tot*(.1+rnd()*.15)),Estado:'Cobrado',Notas:''});
+ }
+ r2[r2.length-1].Estado='Pendiente';
+ const H3=['ID','Fecha','Cliente','Producto','Cantidad','Total','Costo','Estado','Notas'];const r3=[];n=1;
+ const prods=['Producto demo A','Producto demo B','Producto demo C'];
+ for(let m=0;m<12;m++)for(let k=0;k<2+Math.floor(rnd()*3);k++){
+  const q=1+Math.floor(rnd()*6),tot=Math.round((q*(30+rnd()*120))/5)*5;
+  r3.push({ID:id('VEN',n++),Fecha:`${Y}-${String(m+1).padStart(2,'0')}-${String(2+Math.floor(rnd()*25)).padStart(2,'0')}`,Cliente:['Clínica Demo','Dr. Demo','Centro Demo'][Math.floor(rnd()*3)],Producto:prods[Math.floor(rnd()*3)],Cantidad:q,Total:tot,Costo:Math.round(tot*(.55+rnd()*.15)),Estado:'Cobrado',Notas:''});
+ }
+ r3[r3.length-1].Estado='Pendiente';r3[r3.length-2].Estado='Pendiente';
+ const fin=(h,r)=>({headers:h,rows:r.map((x,i)=>Object.assign({_row:i+2},x))});
+ T['Consultoría']=fin(H1,r1);T['Importaciones']=fin(H2,r2);T['Ventas']=fin(H3,r3);
+ return T;
+}
+function demoLoad(){let d;try{d=JSON.parse(localStorage.getItem('nexus.demo'))}catch(e){}if(!d){d=demoBuild();demoSave(d)}return d}
+function demoSave(d){try{localStorage.setItem('nexus.demo',JSON.stringify(d))}catch(e){}}
+
+/* ---------- capa de datos (Apps Script o demo) ---------- */
+async function remote(action,extra){
+ const res=await fetch(scriptUrl(),{method:'POST',redirect:'follow',body:JSON.stringify(Object.assign({action:action,token:getTok()},extra||{}))});
+ let j;try{j=await res.json()}catch(e){throw new Error('La URL no respondió como se esperaba. Revisa que el Apps Script esté implementado con acceso “Cualquier persona”.')}
+ if(!j.ok){const er=new Error(j.error||'Error del servidor');if(/clave incorrecta/i.test(er.message))er.auth=true;throw er}
+ return j;
+}
+function parseCSV(t){
+ const rows=[];let r=[],f='',q=false;t=t.replace(/^\uFEFF/,'');
+ for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;
+  else if(c===','){r.push(f);f=''}
+  else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;r.push(f);f='';rows.push(r);r=[]}
+  else f+=c}
+ if(f!==''||r.length){r.push(f);rows.push(r)}
+ return rows;
+}
+async function loadCsv(){
+ const tabs={};
+ await Promise.all(MODS.map(async m=>{
+  const u=(S.cfg['csv_'+m.k]||'').trim();
+  if(!u){tabs[m.tab]={headers:[],rows:[],missing:true};return}
+  const res=await fetch(u,{cache:'no-store',redirect:'follow'});
+  if(!res.ok)throw new Error('No pude leer el enlace de '+m.label+' (código '+res.status+')');
+  const txt=await res.text();
+  if(/^\s*<(!doctype|html)/i.test(txt))throw new Error('El enlace de '+m.label+' no es un CSV publicado. Al publicar elige el formato “Valores separados por comas (.csv)”.');
+  const v=parseCSV(txt),headers=(v[0]||[]).map(h=>h.trim()),rows=[];
+  for(let i=1;i<v.length;i++){const r=v[i];if(r.every(c=>c===''))continue;const o={_row:i+1};headers.forEach((h,j)=>{if(h)o[h]=r[j]===undefined?'':r[j]});rows.push(o)}
+  tabs[m.tab]={headers:headers.filter(Boolean),rows:rows};
+ }));
+ return tabs;
+}
+async function loadAll(silent){
+ if(needLock()){draw();return}
+ S.loading=true;S.err='';draw();
+ try{
+  if(isDemo()){S.data=demoLoad();S.online=true}
+  else if(isRO()){
+   S.data=await loadCsv();S.online=true;S.lastSync=new Date();
+   try{localStorage.setItem('nexus.cache',JSON.stringify(S.data))}catch(e){}
+  }
+  else{
+   const j=await remote('all');S.data=j.tabs;S.online=true;S.lastSync=new Date();
+   try{localStorage.setItem('nexus.cache',JSON.stringify(S.data))}catch(e){}
+  }
+ }catch(e){
+  if(e&&e.auth){clearTok();S.loading=false;S.err='';draw();return}
+  S.online=false;S.err=(e&&e.message)||String(e);
+  try{const c=JSON.parse(localStorage.getItem('nexus.cache')||'null');if(c)S.data=c}catch(x){}
+ }
+ S.loading=false;fixYear();draw();
+}
+async function mutate(action,mod,data){
+ if(isDemo()){
+  const d=demoLoad(),t=d[mod.tab];
+  if(action==='add'){const idH=t.headers.find(h=>AL.id.includes(norm(h)));if(idH&&!data[idH])data[idH]=mod.prefix+'-'+Math.random().toString(36).slice(2,8).toUpperCase();const mx=t.rows.reduce((a,r)=>Math.max(a,r._row),1);t.rows.push(Object.assign({_row:mx+1},data))}
+  else{const idH=t.headers.find(h=>AL.id.includes(norm(h)));const i=t.rows.findIndex(r=>(idH&&data[idH]&&r[idH]===data[idH])||r._row===data._row);
+   if(i<0)throw new Error('No encontré el registro');
+   if(action==='delete')t.rows.splice(i,1);else Object.assign(t.rows[i],data)}
+  demoSave(d);return;
+ }
+ try{await remote(action,{tab:mod.tab,data})}catch(e){if(e.auth){clearTok();closeForm();draw()}throw e}
+}
+
+/* ---------- mapeo de columnas y cálculo ---------- */
+function colmap(mod,headers){
+ const hn=(headers||[]).map(h=>[norm(h),h]),m={};
+ for(const k in AL){
+  const list=k==='amt'?AL.amt[mod.k]:AL[k];
+  for(const a of list){const f=hn.find(x=>x[0]===a);if(f){m[k]=f[1];break}}
+ }
+ return m;
+}
+function records(mod){
+ const t=S.data[mod.tab];if(!t||!t.headers)return[];
+ const map=colmap(mod,t.headers),eur=+S.cfg.eur||1;
+ const noConv=map.amt&&norm(map.amt)==='montousd';
+ return t.rows.map(row=>{
+  const g=k=>map[k]?row[map[k]]:'';
+  const d=parseDate(g('fecha'));
+  const cur=isEUR(g('mon'))?'€':'$';
+  const conv=v=>(cur==='€'&&!noConv)?v*eur:v;
+  const amt=num(g('amt'));let ing=0,gas=0,tipo='';
+  if(mod.k==='consultoria'){
+   let tp=low(g('tipo')).trim();
+   if(!tp){const c=IRS.find(x=>norm(x[0])===norm(g('cat')));tp=c?low(c[1]):'ingreso'}
+   tipo=tp.startsWith('gas')?'Gasto':'Ingreso';
+   if(tipo==='Gasto')gas=conv(amt);else ing=conv(amt);
+  }else{ing=conv(amt);gas=conv(num(g('cost')))}
+  const est=low(g('est'));
+  const pend=/pend|cobrar|credito|debe/.test(est);
+  return{mod,row,d,y:d?d.getFullYear():null,m:d?d.getMonth():null,ing,gas,pend,tipo,cur,amt,cli:g('cli'),desc:g('desc'),prod:g('prod'),qty:g('qty'),cat:g('cat'),est:g('est'),id:g('id'),map};
+ });
+}
+function yearRecs(mod){return records(mod).filter(r=>r.y===S.year)}
+function sum(a,f){return a.reduce((s,x)=>s+f(x),0)}
+function monthly(recs,f){const a=Array(12).fill(0);recs.forEach(r=>{if(r.m!=null)a[r.m]+=f(r)});return a}
+function fixYear(){
+ const ys=new Set();MODS.forEach(m=>records(m).forEach(r=>{if(r.y)ys.add(r.y)}));
+ const cur=new Date().getFullYear();
+ if(ys.size&&!ys.has(S.year)){S.year=ys.has(cur)?cur:Math.max(...ys)}
+}
+function yearsList(){
+ const ys=new Set([new Date().getFullYear()]);MODS.forEach(m=>records(m).forEach(r=>{if(r.y)ys.add(r.y)}));
+ return[...ys].sort((a,b)=>b-a);
+}
+
+/* ---------- gráficos SVG ---------- */
+function niceStep(v){if(v<=0)return 25;const p=Math.pow(10,Math.floor(Math.log10(v)));const n=v/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
+function kfmt(v){return v>=1000?(Math.round(v/10)/100)+'k':String(Math.round(v))}
+function chartSVG(series,mode,h){ // series:[{c,v:[12]}]; mode 'group'|'stack'
+ const H=h||190,W=640,pt=10,pb=26,pl=34,ih=H-pt-pb,iw=W-pl-6;
+ let mx=0;
+ if(mode==='stack'){for(let i=0;i<12;i++)mx=Math.max(mx,sum(series,s=>s.v[i]))}else series.forEach(s=>s.v.forEach(v=>mx=Math.max(mx,v)));
+ const step=niceStep(mx/4);mx=step*4;
+ let o=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="gráfico mensual">`;
+ for(let i=0;i<=4;i++){const y=pt+ih-ih*i/4;o+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="#e3e9f1"/><text x="0" y="${y+4}" font-size="11" fill="#6b7a90">${kfmt(step*i)}</text>`}
+ const sl=iw/12;
+ for(let i=0;i<12;i++){
+  const x0=pl+i*sl;
+  if(mode==='stack'){
+   let y=pt+ih;const bw=sl*.6;
+   series.forEach(s=>{const hh=s.v[i]/mx*ih;if(hh>0){y-=hh;o+=`<rect x="${x0+sl*.2}" y="${y}" width="${bw}" height="${Math.max(hh-1,1)}" rx="3" fill="${s.c}"/>`}});
+  }else{
+   const n=series.length,bw=sl*.7/n;
+   series.forEach((s,j)=>{const hh=s.v[i]/mx*ih;if(hh>0)o+=`<rect x="${x0+sl*.15+j*bw}" y="${pt+ih-hh}" width="${bw-2}" height="${hh}" rx="3" fill="${s.c}"/>`});
+  }
+  o+=`<text x="${x0+sl/2}" y="${H-8}" font-size="11" text-anchor="middle" fill="#6b7a90">${MONTHS[i]}</text>`;
+ }
+ return o+'</svg>';
+}
+
+/* ---------- vistas ---------- */
+function nav(v){location.hash='#'+v}
+function route(){const v=(location.hash||'#resumen').slice(1);S.view=(['resumen','ajustes'].includes(v)||MODS.some(m=>m.k===v))?v:'resumen';S.q='';S.flt='';window.scrollTo(0,0);draw()}
+window.addEventListener('hashchange',route);
+
+function drawChrome(){
+ $('#side').innerHTML=`<div class="logo"><i>N</i><div>NEXUS<small>FINANZAS</small></div></div>
+  <a class="${S.view==='resumen'?'on':''}" onclick="nav('resumen')">▦ &nbsp;Resumen</a>
+  <div class="sec">NEGOCIOS</div>
+  ${MODS.map(m=>`<a class="m-${m.k} ${S.view===m.k?'on':''}" onclick="nav('${m.k}')"><span class="dot"></span>${m.label}</a>`).join('')}
+  <div class="sec">GENERAL</div>
+  <a class="${S.view==='ajustes'?'on':''}" onclick="nav('ajustes')">⚙ &nbsp;Ajustes</a>
+  <div class="foot">${isDemo()?'Modo demostración':isRO()?'Google Sheets · solo lectura':'Conectado a Google Sheets'}</div>`;
+ const items=[['resumen','▦','Resumen'],['consultoria','💼','Consultoría'],['importaciones','🚢','Import.'],['ventas','🩺','Ventas'],['ajustes','⚙','Ajustes']];
+ $('#bot').innerHTML=items.map(i=>`<a class="${S.view===i[0]?'on':''}" onclick="nav('${i[0]}')"><b>${i[1]}</b>${i[2]}</a>`).join('');
+ const mod=MODS.find(m=>m.k===S.view);
+ $('#fabw').innerHTML=(mod&&!isRO())?`<button class="fab m-${mod.k}" onclick="openForm('${mod.k}')" aria-label="Nuevo">＋</button>`:'';
+ $('#ld').innerHTML=S.loading?'<div class="loading"></div>':'';
+}
+function statusBadge(){
+ if(isDemo())return'<span class="badge demo">Demo</span>';
+ if(isRO())return S.online?'<span class="badge on">Solo lectura</span>':'<span class="badge off">Sin conexión</span>';
+ return S.online?'<span class="badge on">Conectado</span>':'<span class="badge off">Sin conexión</span>';
+}
+function topbar(title,sub,extra){
+ return`<div class="top"><div><h1>${title}</h1><div class="sub">${sub||''}</div></div>
+ <div class="tools">${statusBadge()}
+ <select class="sel" onchange="S.year=+this.value;draw()" aria-label="Año">${yearsList().map(y=>`<option ${y===S.year?'selected':''}>${y}</option>`).join('')}</select>
+ <button class="icon-btn ${S.loading?'spin':''}" onclick="loadAll()" title="Sincronizar" aria-label="Sincronizar">↻</button>${mode()==='script'?'<button class="icon-btn" onclick="logout()" title="Cerrar sesión" aria-label="Cerrar sesión">🔒</button>':''}${extra||''}</div></div>
+ ${isDemo()?`<div class="banner"><span>Estás viendo <b>datos de demostración</b> (ficticios). Para usar tu Google Sheet, ve a <b>Ajustes</b> y pega la URL de tu Apps Script.</span><button class="btn sm o" onclick="nav('ajustes')">Ir a Ajustes</button></div>`:''}
+ ${S.err?`<div class="banner err"><span><b>No pude conectar:</b> ${esc(S.err)}${Object.keys(S.data).length?' (mostrando la última copia guardada)':''}</span><button class="btn sm o" onclick="loadAll()">Reintentar</button></div>`:''}`;
+}
+
+function viewResumen(){
+ const per=MODS.map(m=>{const r=yearRecs(m);return{m,r,ing:sum(r,x=>x.ing),gas:sum(r,x=>x.gas),pend:sum(r.filter(x=>x.pend),x=>x.ing),mi:monthly(r,x=>x.ing)}});
+ const ing=sum(per,p=>p.ing),gas=sum(per,p=>p.gas),ut=ing-gas;
+ const cons=per[0],reserva=Math.max(0,cons.ing-cons.gas)*(+S.cfg.irs||0)/100;
+ const pend=sum(per,p=>p.pend);
+ const recent=[].concat(...MODS.map(m=>records(m))).filter(r=>r.d).sort((a,b)=>b.d-a.d).slice(0,8);
+ return topbar('Resumen general',`Año ${S.year} · Los 3 negocios · USD`)+`
+ <div class="grid g4">
+  <div class="card kpi dark"><div class="l">Ingresos totales</div><div class="v">${money0(ing)}</div><div class="s">${pend>0?money0(pend)+' por cobrar':'Todo cobrado'}</div></div>
+  <div class="card kpi"><div class="l">Gastos totales</div><div class="v">${money0(gas)}</div><div class="s">${ing?Math.round(gas/ing*100):0}% de los ingresos</div></div>
+  <div class="card kpi"><div class="l">Utilidad neta</div><div class="v ${ut>=0?'pos':'neg'}">${money0(ut)}</div><div class="s">Suma de los 3 negocios</div></div>
+  <div class="card kpi"><div class="l">Reserva de impuestos</div><div class="v">${money0(reserva)}</div><div class="s">${S.cfg.irs}% de la utilidad · solo Consultoría</div></div>
+ </div>
+ <div class="grid g3">${per.map(p=>`<div class="card mod m-${p.m.k}" onclick="nav('${p.m.k}')">
+   <div class="nm"><span>${p.m.icon} ${p.m.label}</span><span class="chip">${p.r.length} regs.</span></div>
+   <div class="big">${money0(p.ing)}</div>
+   <div class="r"><span>Gastos</span><b>${money0(p.gas)}</b></div>
+   <div class="r"><span>Utilidad</span><b class="${p.ing-p.gas>=0?'pos':'neg'}">${money0(p.ing-p.gas)}</b></div>
+   <div class="bar"><b style="width:${ing?Math.round(p.ing/ing*100):0}%"></b></div>
+   <div class="r"><span>${ing?Math.round(p.ing/ing*100):0}% del total</span><span>${p.pend>0?money0(p.pend)+' por cobrar':''}</span></div></div>`).join('')}</div>
+ <div class="two">
+  <div class="card"><h3>Ingresos por mes y por negocio</h3>
+   <div class="lg">${MODS.map(m=>`<div><i style="background:${m.color}"></i>${m.label}</div>`).join('')}</div>
+   ${chartSVG(per.map(p=>({c:p.m.color,v:p.mi})),'stack')}</div>
+  <div class="card"><h3>Últimos movimientos</h3>
+   ${recent.length?recent.map(r=>`<div class="it m-${r.mod.k}" onclick="nav('${r.mod.k}')"><div style="min-width:0"><span class="chip">${r.mod.label}</span><small>${esc(r.cli||r.desc||'—')} · ${fdate(r.d)}</small></div>
+    <div class="a ${r.gas&&!r.ing?'neg':'pos'}">${r.gas&&!r.ing?'−'+money(r.gas):'+'+money(r.ing)}</div></div>`).join(''):'<div class="empty">Aún no hay movimientos con fecha.</div>'}</div>
+ </div>`;
+}
+
+function listCols(mod){
+ if(mod.k==='consultoria')return{h:['Fecha','Detalle','Categoría IRS','Monto'],f:r=>[fdate(r.d),`<b>${esc(r.desc||r.cli||'—')}</b><br><span class="mut">${esc(r.cli&&r.desc?r.cli:'')}</span>`,esc(r.cat||'—'),amtHTML(r)]};
+ if(mod.k==='importaciones')return{h:['Fecha','Cliente / Descripción','Estado','Total'],f:r=>[fdate(r.d),`<b>${esc(r.cli||'—')}</b><br><span class="mut">${esc(r.desc||'')}</span>`,stHTML(r),amtHTML(r)]};
+ return{h:['Fecha','Cliente / Producto','Estado','Total'],f:r=>[fdate(r.d),`<b>${esc(r.cli||'—')}</b><br><span class="mut">${esc(r.prod||'')}${r.qty?' × '+esc(r.qty):''}</span>`,stHTML(r),amtHTML(r)]};
+}
+function stHTML(r){if(!r.est)return'<span class="mut">—</span>';return`<span class="st ${r.pend?'pe':'ok'}">${esc(r.est)}</span>`}
+function amtHTML(r){
+ if(r.mod.k==='consultoria'){return r.tipo==='Gasto'?`<span class="neg">−${money(r.gas)}</span>`:`<span class="pos">+${money(r.ing)}</span>`}
+ return`${r.cur==='€'?'<span class="pill eur">€</span>':'<span class="pill">$</span>'}${money(r.amt,'')}`;
+}
+function viewModule(mod){
+ const t=S.data[mod.tab];
+ let head=topbar(`${mod.icon} ${mod.label}`,`Año ${S.year}`,(isRO()?'':`<button class="btn m m-${mod.k} no-mobile" onclick="openForm('${mod.k}')" style="display:none" id="newbtn">＋ Nuevo</button>`));
+ if(!t||!t.headers||!t.headers.length){
+  return head+`<div class="card empty"><b>No encuentro la pestaña “${mod.tab}” (o está vacía).</b><br><br>En tu Google Sheet crea una pestaña llamada <b>${mod.tab}</b> y escribe los títulos de las columnas en la <b>fila 1</b>.<br>Luego toca ↻ para sincronizar.</div>`;
+ }
+ const all=records(mod),yr=all.filter(r=>r.y===S.year);
+ const ing=sum(yr,r=>r.ing),gas=sum(yr,r=>r.gas),ut=ing-gas,pend=sum(yr.filter(r=>r.pend),r=>r.ing);
+ let kp;
+ if(mod.k==='consultoria'){const res=Math.max(0,ut)*(+S.cfg.irs||0)/100;
+  kp=`<div class="card kpi mod-hero m-${mod.k}"><div class="l">Ingresos</div><div class="v">${money0(ing)}</div><div class="s">${yr.filter(r=>r.tipo==='Ingreso').length} ingresos</div></div>
+  <div class="card kpi"><div class="l">Gastos</div><div class="v">${money0(gas)}</div><div class="s">${yr.filter(r=>r.tipo==='Gasto').length} gastos</div></div>
+  <div class="card kpi"><div class="l">Utilidad (Net Income)</div><div class="v ${ut>=0?'pos':'neg'}">${money0(ut)}</div><div class="s">${ing?Math.round(ut/ing*100):0}% sobre ingresos</div></div>
+  <div class="card kpi"><div class="l">Reserva impuestos ${S.cfg.irs}%</div><div class="v">${money0(res)}</div><div class="s">Capital real: ${money0(ut-res)}</div></div>`;
+ }else if(mod.k==='importaciones'){
+  const usd=sum(yr.filter(r=>r.cur==='$'),r=>r.amt),eu=sum(yr.filter(r=>r.cur==='€'),r=>r.amt);
+  kp=`<div class="card kpi mod-hero m-${mod.k}"><div class="l">Facturado (USD)</div><div class="v">${money0(ing)}</div><div class="s">${yr.length} operaciones</div></div>
+  <div class="card kpi"><div class="l">Utilidad</div><div class="v ${ut>=0?'pos':'neg'}">${money0(ut)}</div><div class="s">Gastos ${money0(gas)}</div></div>
+  <div class="card kpi"><div class="l">Cobrado en $ / €</div><div class="v" style="font-size:19px">${money0(usd)} · €${Math.round(eu).toLocaleString('en-US')}</div><div class="s">€ a tasa ${S.cfg.eur} en totales</div></div>
+  <div class="card kpi"><div class="l">Por cobrar</div><div class="v" style="color:${pend>0?'#9a5b08':'inherit'}">${money0(pend)}</div><div class="s">${yr.filter(r=>r.pend).length} pendientes</div></div>`;
+ }else{
+  kp=`<div class="card kpi mod-hero m-${mod.k}"><div class="l">Ventas</div><div class="v">${money0(ing)}</div><div class="s">${yr.length} ventas</div></div>
+  <div class="card kpi"><div class="l">Costo de producto</div><div class="v">${money0(gas)}</div><div class="s">${ing?Math.round(gas/ing*100):0}% de las ventas</div></div>
+  <div class="card kpi"><div class="l">Utilidad</div><div class="v ${ut>=0?'pos':'neg'}">${money0(ut)}</div><div class="s">Margen ${ing?Math.round(ut/ing*100):0}%</div></div>
+  <div class="card kpi"><div class="l">Por cobrar</div><div class="v" style="color:${pend>0?'#9a5b08':'inherit'}">${money0(pend)}</div><div class="s">${yr.filter(r=>r.pend).length} pendientes</div></div>`;
+ }
+ // lista
+ const q=low(S.q);
+ let rows=yr.filter(r=>{
+  if(q&&!Object.values(r.row).some(v=>low(v).includes(q)))return false;
+  if(S.flt==='pend'&&!r.pend)return false;
+  if(S.flt==='ok'&&(r.pend||!r.est))return false;
+  if(S.flt==='ing'&&r.tipo!=='Ingreso')return false;
+  if(S.flt==='gas'&&r.tipo!=='Gasto')return false;
+  return true;
+ }).sort((a,b)=>(b.d||0)-(a.d||0));
+ const lc=listCols(mod);
+ const fopts=mod.k==='consultoria'?[['','Todos'],['ing','Ingresos'],['gas','Gastos']]:[['','Todos'],['pend','Pendientes'],['ok','Cobrados']];
+ const tbl=rows.length?`<table class="tb"><tr>${lc.h.map((h,i)=>`<th ${i===3?'class="r" style="text-align:right"':''}>${h}</th>`).join('')}</tr>
+   ${rows.map((r,i)=>{const c=lc.f(r);return`<tr class="rw" onclick="openForm('${mod.k}',${t.rows.indexOf(r.row)})"><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td class="r">${c[3]}</td></tr>`}).join('')}</table>
+   <div class="cards">${rows.map(r=>{const c=lc.f(r);return`<div class="it" onclick="openForm('${mod.k}',${t.rows.indexOf(r.row)})"><div style="min-width:0"><div class="t">${c[1]}</div><small>${c[0]} · ${mod.k==='consultoria'?c[2]:c[2]}</small></div><div class="a">${c[3]}</div></div>`}).join('')}</div>`
+  :`<div class="empty">${yr.length?'No hay resultados con ese filtro.':`Todavía no hay registros en <b>${S.year}</b>.<br>${isRO()?'Agrega datos en tu Google Sheet y toca ↻.':'Toca <b>＋</b> para agregar el primero.'}`}</div>`;
+ const irsBlock=mod.k==='consultoria'?viewIRS(yr):'';
+ return head+`<div class="grid g4">${kp}</div>
+ <div class="two"><div class="card"><h3>Ingresos y gastos por mes</h3>
+   <div class="lg"><div><i style="background:${mod.color}"></i>Ingresos</div><div><i style="background:#c5ccd8"></i>Gastos</div></div>
+   ${chartSVG([{c:mod.color,v:monthly(yr,r=>r.ing)},{c:'#c5ccd8',v:monthly(yr,r=>r.gas)}],'group',170)}</div>
+  ${irsBlock||`<div class="card"><h3>Resumen</h3><div class="irs"><table style="width:100%"><tr><td>Registros ${S.year}</td><td class="r">${yr.length}</td></tr><tr><td>Ingresos</td><td class="r">${money(ing)}</td></tr><tr><td>Gastos</td><td class="r">${money(gas)}</td></tr><tr class="tot"><td>Utilidad</td><td class="r">${money(ut)}</td></tr></table></div></div>`}</div>
+ <div class="card" style="margin-top:12px"><h3>Registros <span class="mut" style="font-size:12px;font-weight:500">${rows.length} de ${yr.length}</span></h3>
+  <div class="toolbar"><input placeholder="Buscar…" value="${esc(S.q)}" oninput="S.q=this.value;redrawList()" id="qin">
+   <select class="sel" onchange="S.flt=this.value;draw()">${fopts.map(o=>`<option value="${o[0]}" ${S.flt===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+  <div id="listw">${tbl}</div></div>`;
+}
+function redrawList(){const pos=$('#qin').selectionStart;draw();const i=$('#qin');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}
+
+function viewIRS(yr){
+ const by=(tp)=>{const o={};yr.filter(r=>r.tipo===tp).forEach(r=>{const k=r.cat||'(sin categoría)';o[k]=(o[k]||0)+(tp==='Ingreso'?r.ing:r.gas)});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+ const I=by('Ingreso'),G=by('Gasto'),ti=sum(I,x=>x[1]),tg=sum(G,x=>x[1]);
+ return`<div class="card"><h3>Por categoría IRS <span class="mut" style="font-size:12px;font-weight:500">${S.year}</span></h3><div class="irs"><table style="width:100%">
+ <tr class="h"><td colspan="2">Ingresos</td></tr>${I.map(x=>`<tr><td>${esc(x[0])}</td><td class="r">${money(x[1])}</td></tr>`).join('')||'<tr><td class="mut" colspan="2">—</td></tr>'}
+ <tr class="h"><td colspan="2">Gastos</td></tr>${G.map(x=>`<tr><td>${esc(x[0])}</td><td class="r">${money(x[1])}</td></tr>`).join('')||'<tr><td class="mut" colspan="2">—</td></tr>'}
+ <tr class="tot"><td>Utilidad operativa</td><td class="r ${ti-tg>=0?'pos':'neg'}">${money(ti-tg)}</td></tr></table></div></div>`;
+}
+
+function viewAjustes(){
+ const c=S.cfg;
+ return topbar('Ajustes','Conexión, impuestos y datos de factura')+`
+ <div class="two" style="align-items:start">
+ <div class="card"><h3>Conexión con Google Sheets</h3>
+  <div class="help" style="margin:-4px 0 12px">Elige <b>una</b> opción. Si llenas las dos, se usa la B. Sin ninguna, verás datos de demostración.</div>
+  <div style="font-weight:700;font-size:13px;margin-bottom:8px">Opción A · Solo lectura (la más fácil)</div>
+  ${MODS.map(m=>`<div class="fld"><label>Enlace CSV · ${m.label}</label><input id="a_csv_${m.k}" value="${esc(c['csv_'+m.k])}" placeholder="https://docs.google.com/spreadsheets/d/e/…/pub?output=csv" autocapitalize="off" autocorrect="off"></div>`).join('')}
+  <div class="help">En tu Sheet: Archivo → Compartir → Publicar en la web → elige la pestaña → formato “Valores separados por comas (.csv)” → Publicar. Repite con cada pestaña. Ojo: quien tenga el enlace puede ver esos datos. Los cambios tardan unos minutos en aparecer.</div>
+  <div style="font-weight:700;font-size:13px;margin:16px 0 8px">Opción B · Completa (agregar y editar desde la app)</div>
+  <div class="fld"><label>URL de la aplicación web (Apps Script)</label><input id="a_url" value="${esc(c.url)}" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off"></div>
+  <div class="help">${APP_URL?'La URL ya está puesta dentro del index.html. ':''}Al abrir la app se te pedirá la <b>clave</b> que pusiste en el código del Apps Script.</div>
+  ${mode()==='script'?`<div class="acts"><button class="btn red sm" onclick="logout()">🔒 Cerrar sesión en este dispositivo</button></div>`:''}
+  <div class="acts"><button class="btn o" onclick="testConn()">Probar conexión</button><button class="btn" onclick="saveAj()">Guardar</button></div>
+  <div class="help" style="margin-top:12px">${isDemo()?'Los datos de demostración viven solo en este navegador.':'Última sincronización: '+(S.lastSync?S.lastSync.toLocaleTimeString():'—')}</div>
+  ${isDemo()?`<div class="acts"><button class="btn red sm" onclick="resetDemo()">Restablecer datos de demostración</button></div>`:''}
+ </div>
+ <div class="card"><h3>Cálculos</h3>
+  <div class="frow"><div class="fld"><label>Reserva impuestos (%)</label><input id="a_irs" type="number" step="any" value="${esc(c.irs)}"></div>
+  <div class="fld"><label>1 € equivale a (USD)</label><input id="a_eur" type="number" step="any" value="${esc(c.eur)}"></div></div>
+  <div class="help">Si registras montos en euros (columna Moneda = EUR), se convierten a dólares con esta tasa para los totales.</div>
+  <h3 style="margin-top:18px">Datos para la factura (Consultoría)</h3>
+  <div class="fld"><label>Nombre de la empresa</label><input id="a_emp" value="${esc(c.emp)}"></div>
+  <div class="fld"><label>Dirección</label><input id="a_addr" value="${esc(c.addr)}"></div>
+  <div class="frow"><div class="fld"><label>EIN</label><input id="a_ein" value="${esc(c.ein)}"></div><div class="fld"><label>Email</label><input id="a_mail" value="${esc(c.mail)}"></div></div>
+  <div class="fld"><label>Instrucciones de pago (Wire / ACH)</label><textarea id="a_pay">${esc(c.pay)}</textarea></div>
+  <div class="help">Estos datos se guardan solo en este dispositivo (no en el código de la página).</div>
+  <div class="acts"><button class="btn" onclick="saveAj()">Guardar</button></div>
+ </div></div>`;
+}
+function readAj(){
+ const g=id=>{const e=$('#'+id);return e?e.value:undefined};
+ const c=S.cfg;
+ ['url','emp','addr','ein','mail','pay'].forEach(k=>{const m={url:'a_url',emp:'a_emp',addr:'a_addr',ein:'a_ein',mail:'a_mail',pay:'a_pay'}[k];const v=g(m);if(v!==undefined)c[k]=v.trim()});
+ MODS.forEach(m=>{const v=g('a_csv_'+m.k);if(v!==undefined)c['csv_'+m.k]=v.trim()});
+ const i=g('a_irs'),e=g('a_eur');if(i!==undefined)c.irs=+i||0;if(e!==undefined)c.eur=+e||1;
+}
+function saveAj(){readAj();saveCfg();toast('Ajustes guardados');loadAll()}
+async function testConn(){
+ readAj();
+ try{
+  if(mode()==='script'){const j=await remote('all');const n=Object.keys(j.tabs).filter(k=>!j.tabs[k].missing);toast('✔ Conexión correcta · pestañas encontradas: '+(n.join(', ')||'ninguna'))}
+  else if(mode()==='csv'){const t=await loadCsv();toast('✔ Enlaces correctos · '+MODS.map(m=>m.label+': '+(t[m.tab].missing?'sin enlace':t[m.tab].rows.length+' filas')).join(' · '))}
+  else toast('Pega los enlaces CSV o la URL del Apps Script',1);
+ }catch(e){toast('No conecta: '+e.message,1)}
+}
+function resetDemo(){if(!confirm('¿Borrar los datos de demostración y volver a generarlos?'))return;try{localStorage.removeItem('nexus.demo')}catch(e){}loadAll();toast('Demo restablecida')}
+
+/* ---------- formulario (se arma con los títulos de tu hoja) ---------- */
+let FM=null;
+function openForm(k,idx){
+ const mod=MODS.find(m=>m.k===k),t=S.data[mod.tab];
+ if(!t||!t.headers||!t.headers.length){toast('Primero crea la pestaña “'+mod.tab+'” con sus títulos en la fila 1',1);return}
+ if(isRO()){
+  const rec=idx==null?null:records(mod).find(r=>r.row===t.rows[idx]);
+  if(rec&&mod.k==='consultoria'&&rec.tipo==='Ingreso'){FM={mod,row:t.rows[idx]};showInvoice();return}
+  toast('Modo solo lectura: agrega o edita los datos directamente en tu Google Sheet y toca ↻');return;
+ }
+ const row=idx==null?null:t.rows[idx],map=colmap(mod,t.headers);
+ FM={mod,row,map,headers:t.headers};
+ const role=h=>Object.keys(map).find(r=>map[r]===h);
+ const today=iso(new Date());
+ const fields=t.headers.filter(h=>h&&role(h)!=='id').map(h=>{
+  const r=role(h),n=norm(h);let v=row?row[h]:'';if(v==null)v='';
+  let inp;
+  const idv=`f_${norm(h)}`;
+  if(r==='fecha'){const d=parseDate(v);inp=`<input type="date" id="${idv}" value="${d?iso(d):(row?'':today)}">`}
+  else if(r==='tipo'){const cur=low(v).startsWith('gas')?'Gasto':(v?'Ingreso':'Ingreso');inp=`<select id="${idv}"><option ${cur==='Ingreso'?'selected':''}>Ingreso</option><option ${cur==='Gasto'?'selected':''}>Gasto</option></select>`}
+  else if(r==='cat'&&mod.k==='consultoria'){inp=`<input id="${idv}" list="dl_irs" value="${esc(v)}" placeholder="Elige o escribe"><datalist id="dl_irs">${IRS.map(c=>`<option value="${esc(c[0])}">${c[1]}</option>`).join('')}</datalist>`}
+  else if(r==='mon'){const e=isEUR(v);inp=`<select id="${idv}"><option value="USD" ${!e?'selected':''}>USD ($)</option><option value="EUR" ${e?'selected':''}>EUR (€)</option></select>`}
+  else if(r==='est'){const p=/pend|cobrar|credito|debe/.test(low(v));inp=`<select id="${idv}"><option ${!p?'selected':''}>Cobrado</option><option ${p?'selected':''}>Pendiente</option></select>`}
+  else if(/(monto|total|costo|cantidad|tasa|precio|importe|valor)/.test(n)){inp=`<input id="${idv}" inputmode="decimal" type="number" step="any" value="${v===''?'':num(v)}">`}
+  else if(r==='notes'||/nota|observ/.test(n)){inp=`<textarea id="${idv}">${esc(v)}</textarea>`}
+  else if(/link|url|enlace/.test(n)){inp=`<input id="${idv}" type="url" value="${esc(v)}" placeholder="https://…">`}
+  else inp=`<input id="${idv}" value="${esc(v)}">`;
+  return{h,html:`<div class="fld"><label>${esc(h.replace(/_/g,' '))}</label>${inp}</div>`};
+ });
+ // agrupar monto/tasa en dos columnas cuando son contiguos no hace falta: lista simple
+ $('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)closeForm()"><div class="sheet m-${mod.k}">
+  <h2><span>${row?'Editar':'Nuevo'} · ${mod.label}</span><button onclick="closeForm()" aria-label="Cerrar">×</button></h2>
+  <form onsubmit="saveForm(event)">${fields.map(f=>f.html).join('')}
+  <div class="acts"><button type="submit" class="btn m" id="savebtn">Guardar</button>
+  ${row?`<button type="button" class="btn red" onclick="delRow()">Eliminar</button>`:''}
+  ${row&&mod.k==='consultoria'&&FM.row&&records(mod).find(r=>r.row===row)&&records(mod).find(r=>r.row===row).tipo==='Ingreso'?`<button type="button" class="btn o" onclick="showInvoice()">🧾 Factura</button>`:''}</div></form></div></div>`;
+ setTimeout(()=>{const f=document.querySelector('#modal input:not([type=date]),#modal select');if(f&&!row)f.focus()},50);
+}
+function closeForm(){$('#modal').innerHTML='';FM=null}
+function formData(){
+ const o={};
+ FM.headers.forEach(h=>{
+  const e=document.getElementById('f_'+norm(h));if(!e)return;
+  let v=e.value;
+  if(e.type==='number')v=v===''?'':parseFloat(v);
+  o[h]=v;
+ });
+ // Consultoría: si falta Monto_USD, se calcula con Monto_Orig × Tasa
+ const m=FM.map;
+ if(FM.mod.k==='consultoria'){
+  const hu=FM.headers.find(h=>norm(h)==='montousd'),ho=FM.headers.find(h=>norm(h)==='montoorig'),ht=FM.headers.find(h=>norm(h)==='tasa');
+  if(hu&&ho&&(o[hu]===''||o[hu]==null)&&o[ho]!==''){const ta=ht&&o[ht]!==''?+o[ht]:1;o[hu]=Math.round(+o[ho]*ta*100)/100}
+ }
+ return o;
+}
+async function saveForm(ev){
+ ev.preventDefault();
+ const b=$('#savebtn');b.disabled=true;b.textContent='Guardando…';
+ const data=formData();
+ try{
+  if(FM.row){const idH=FM.map.id;if(idH)data[idH]=FM.row[idH];data._row=FM.row._row;await mutate('update',FM.mod,data)}
+  else await mutate('add',FM.mod,data);
+  closeForm();toast('✔ Guardado');await loadAll();
+ }catch(e){b.disabled=false;b.textContent='Guardar';toast('No se pudo guardar: '+e.message,1)}
+}
+async function delRow(){
+ if(!confirm('¿Eliminar este registro? No se puede deshacer.'))return;
+ const data={_row:FM.row._row};if(FM.map.id)data[FM.map.id]=FM.row[FM.map.id];
+ try{await mutate('delete',FM.mod,data);closeForm();toast('Registro eliminado');await loadAll()}catch(e){toast('No se pudo eliminar: '+e.message,1)}
+}
+
+/* ---------- factura imprimible (Consultoría) ---------- */
+function showInvoice(){
+ const r=records(FM.mod).find(x=>x.row===FM.row);if(!r)return;
+ const c=S.cfg,d=r.d||new Date();
+ const num_=r.id||('INV-'+d.getFullYear()+'-'+String(r.row._row).padStart(3,'0'));
+ const nl=s=>esc(s).replace(/\n/g,'<br>');
+ closeForm();
+ $('#invoice').innerHTML=`<div class="invbar noprint"><button class="btn o" onclick="hideInvoice()">← Volver</button><button class="btn" onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>
+ <div class="inv"><div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><div><h1>${esc(c.emp)}</h1><div style="margin-top:6px;line-height:1.5">${nl(c.addr)}${c.ein?'<br>EIN: '+esc(c.ein):''}${c.mail?'<br>'+esc(c.mail):''}</div></div>
+ <div style="text-align:right"><h1 style="color:#0b1f3a">INVOICE</h1><div style="margin-top:6px;line-height:1.6"><b>N°:</b> ${esc(num_)}<br><b>Date:</b> ${iso(d)}<br><b>Due:</b> Upon receipt</div></div></div>
+ <div style="margin-top:28px"><b>BILL TO:</b><br>${esc(r.cli||'—')}</div>
+ <table><tr><th>Description</th><th style="text-align:right">Qty</th><th style="text-align:right">Unit price</th><th style="text-align:right">Total</th></tr>
+ <tr><td>${esc(r.desc||'Consulting services')}</td><td style="text-align:right">1</td><td style="text-align:right">${money(r.ing)}</td><td style="text-align:right">${money(r.ing)}</td></tr></table>
+ <div class="tot">TOTAL DUE: ${money(r.ing)}</div>
+ ${c.pay?`<div style="margin-top:28px"><b>PAYMENT INFORMATION</b><br>${nl(c.pay)}</div>`:'<div style="margin-top:28px;color:#999" class="noprint">Agrega tus datos de pago en Ajustes para que salgan aquí.</div>'}
+ </div>`;
+ document.body.classList.add('showinv');window.scrollTo(0,0);
+}
+function hideInvoice(){document.body.classList.remove('showinv');$('#invoice').innerHTML=''}
+
+/* ---------- toast ---------- */
+let tt;function toast(m,err){const w=$('#toastw');w.innerHTML=`<div class="toast ${err?'err':''}">${esc(m)}</div>`;clearTimeout(tt);tt=setTimeout(()=>w.innerHTML='',err?5000:2400)}
+
+/* ---------- render ---------- */
+function showLock(){
+ $('#lock').innerHTML=`<div class="lock"><div class="lbox"><div class="lkicon">N</div><h1>NEXUS Finanzas</h1><p>Ingresa tu clave para continuar</p>
+ <form onsubmit="doLogin(event)"><input id="lk" type="password" placeholder="Clave" autocomplete="current-password" autocapitalize="off" autocorrect="off">
+ <label class="rem"><input type="checkbox" id="lkr" checked> Recordar en este dispositivo</label>
+ <div class="lkerr" id="lkerr"></div><button class="btn" id="lkb" type="submit">Entrar</button></form></div></div>`;
+ setTimeout(()=>{const i=$('#lk');if(i)i.focus()},60);
+}
+async function doLogin(ev){
+ ev.preventDefault();
+ const v=$('#lk').value,rem=$('#lkr').checked,b=$('#lkb'),er=$('#lkerr');
+ if(!v)return;
+ b.disabled=true;b.textContent='Verificando…';er.textContent='';
+ setTok(v,rem);
+ try{
+  const j=await remote('all');
+  S.data=j.tabs;S.online=true;S.lastSync=new Date();S.err='';
+  try{localStorage.setItem('nexus.cache',JSON.stringify(S.data))}catch(e){}
+  fixYear();$('#lock').innerHTML='';draw();
+ }catch(e){
+  clearTok();b.disabled=false;b.textContent='Entrar';
+  er.textContent=e.auth?'Clave incorrecta':(/fetch|network|load failed/i.test(e.message)?'No hay conexión. Inténtalo de nuevo.':e.message);
+  const i=$('#lk');i.value='';i.focus();
+ }
+}
+function logout(){
+ if(!confirm('¿Cerrar sesión en este dispositivo?'))return;
+ clearTok();try{localStorage.removeItem('nexus.cache')}catch(e){}
+ S.data={};draw();
+}
+function draw(){
+ if(needLock()){if(!$('#lock').firstChild)showLock();return}
+ if($('#lock').firstChild)$('#lock').innerHTML='';
+ drawChrome();
+ const mod=MODS.find(m=>m.k===S.view);
+ $('#main').innerHTML=S.view==='resumen'?viewResumen():S.view==='ajustes'?viewAjustes():viewModule(mod);
+ const nb=$('#newbtn');if(nb&&matchMedia('(min-width:960px)').matches)nb.style.display='inline-flex';
+}
+window.addEventListener('resize',()=>{const nb=$('#newbtn');if(nb)nb.style.display=matchMedia('(min-width:960px)').matches?'inline-flex':'none'});
+route();loadAll();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
